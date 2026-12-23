@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "convo-exam-grades",
+      "name": "考试成绩登记",
+      "aliases": ["成绩表", "考试成绩"],
+      "description": "按学生和考试连续录入各科成绩，在本机查看明细与科目统计。",
+      "icon": "graduation-cap",
+      "agentVisible": false,
+      "nodes": [
+        {"id":"form","type":"card","props":{"title":"考试成绩登记","subtitle":"每次保存一科。保存后只清空得分和备注，换科时请核对满分。"}},
+        {"id":"student","parentId":"form","type":"row","props":{"cols":4}},
+        {"id":"school","parentId":"student","type":"field","props":{"label":"学校","bind":"/school","placeholder":"学校名称"}},
+        {"id":"grade","parentId":"student","type":"field","props":{"label":"年级","bind":"/grade","placeholder":"例如 初二"}},
+        {"id":"class","parentId":"student","type":"field","props":{"label":"班级","bind":"/class","placeholder":"例如 3 班"}},
+        {"id":"name","parentId":"student","type":"field","props":{"label":"学生姓名","bind":"/name","placeholder":"可用昵称"}},
+        {"id":"term_info","parentId":"form","type":"row","props":{"cols":3}},
+        {"id":"student_id","parentId":"term_info","type":"field","props":{"label":"学号","bind":"/student_id","placeholder":"选填，保留开头的 0"}},
+        {"id":"year","parentId":"term_info","type":"field","props":{"label":"学年","bind":"/year","placeholder":"例如 2026–2027"}},
+        {"id":"term","parentId":"term_info","type":"field","props":{"label":"学期","bind":"/term","inputType":"select","options":["上学期","下学期","暑假","寒假"]}},
+        {"id":"exam","parentId":"form","type":"row","props":{"cols":3}},
+        {"id":"exam_date","parentId":"exam","type":"field","props":{"label":"考试日期","bind":"/exam_date","inputType":"date","autoFill":"today"}},
+        {"id":"exam_name","parentId":"exam","type":"field","props":{"label":"考试名称","bind":"/exam_name","inputType":"select","options":["月考","单元测验","周测","期中考试","期末考试","模拟考试","联考","中考","高考","其他"]}},
+        {"id":"subject","parentId":"exam","type":"field","props":{"label":"科目","bind":"/subject","inputType":"select","options":["语文","数学","英语","物理","化学","生物","历史","地理","道德与法治","政治","科学","信息技术","体育","其他"],"value":"数学"}},
+        {"id":"point_info","parentId":"form","type":"row","props":{"cols":3}},
+        {"id":"maximum","parentId":"point_info","type":"field","props":{"label":"满分","bind":"/maximum","inputType":"number","min":0.01,"value":100}},
+        {"id":"score","parentId":"point_info","type":"field","props":{"label":"得分","bind":"/score","inputType":"number","min":0,"placeholder":"可填小数"}},
+        {"id":"note","parentId":"point_info","type":"field","props":{"label":"备注","bind":"/note","placeholder":"选填，可写具体考试或科目"}},
+        {"id":"save","parentId":"form","type":"button","props":{"label":"保存本次成绩","actionId":"save_local_form","required":["考试日期","考试名称","科目","满分","得分"],"clearAfterSave":["得分","备注"],"context":{"学校":"@path:/school","年级":"@path:/grade","班级":"@path:/class","学生姓名":"@path:/name","学号":"@path:/student_id","学年":"@path:/year","学期":"@path:/term","考试日期":"@path:/exam_date","考试名称":"@path:/exam_name","科目":"@path:/subject","满分":"@path:/maximum","得分":"@path:/score","备注":"@path:/note"}}},
+        {"id":"details","parentId":"form","type":"divider","props":{"label":"最近 20 条成绩"}},
+        {"id":"records_table","parentId":"form","type":"table","props":{"sourceId":"save","columns":["考试日期","考试名称","学生姓名","科目","得分","满分","学校","年级","班级","学号","学年","学期","备注"],"limit":20}},
+        {"id":"stats","parentId":"form","type":"chart","props":{"legend":"全表各科平均得分 · 含全部学生，按原始分数计算","sourceId":"save","scope":"all","bucket":"category","chartStyle":"bar","aggregate":"average","x":"科目","y":"得分","unit":"分","precision":1}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{"id":"d","type":"divider","props":{"label":{"bad":"object"}}}
+{"id":"c","type":"card","props":{"subtitle":true}}
+{"id":"r","type":"row","props":{"title":["bad"]}}
+{"id":"a","type":"alert","props":{"message":"正常字段","text":{"bad":true}}}
+{"id":"b","type":"button","props":{"label":"提交","actionId":"save","context":{"k":"@path:../test"}}}
+{"id":"e","type":"error","props":{"message":42}}
+{"id":"s","type":"field","props":{"bind":"/select","label":"选择","inputType":"select","options":["a"],"value":null}}
+{"id":"f","type":"input","props":{"bind":"/bad","label":"选择","inputType":"input","options":[{}]}}
+{"id":"m","type":"metric","props":{"label":"值","value":3,"spark":[0,"not numeric"]}}
+{"id":"t","type":"timeline","props":{"items":[{"title":"a","time":{}}]}}
+{"id":"v","type":"chart","props":{"data":[{"label":"值","value":1e20}]}}
+{"id":"g","type":"toggle","props":{"label":"开关","bind":"/a/../b"}}
+{"id":"q","type":"text","props":{"text":"确认","actionLabel":"按键","confirm":null,"actionId":"save"}}
+{"id":"n","type":"table","props":{"columns":["a","b"],"rows":[[1]]}}
+{"id":"h","type":"html","props":{"text":"ignored"}}
+{"id":"j","type":"progress","props":{"value":-1}}
+{"id":"p","parentId":"p","type":"card","props":{}}
+{"id":"~error-1","type":"text","props":{"text":"reserved"}}
+{"id":"style","type":"chart","props":{"chartStyle":"pie","data":[{"label":"一月","value":12}]}}
+{"id":"misplaced","type":"text","props":{"chartStyle":"bar","text":"不能指定图表样式"}}

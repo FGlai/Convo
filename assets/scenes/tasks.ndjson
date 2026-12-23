@@ -1,0 +1,9 @@
+{"id":"heading","parentId":null,"type":"text","props":{"text":"本周任务","variant":"h1","subtitle":"运营组　/　12 月 21 日至 27 日"}}
+{"id":"tasks","parentId":null,"type":"card","props":{"title":"交付清单","subtitle":"勾选项目会更新本地草稿，点击保存后同步。"}}
+{"id":"progress","parentId":"tasks","type":"progress","props":{"label":"当前进度","value":40}}
+{"id":"list","parentId":"tasks","type":"list","props":{"bind":"/tasks","items":[{"text":"核对 12 月渠道对账","done":true},{"text":"确认华东区备货计划","done":true},{"text":"更新季度复盘材料","done":false},{"text":"预约企业客户演示","done":false},{"text":"跟进大客户续约","done":false}]}}
+{"id":"task","parentId":"tasks","type":"field","props":{"label":"新任务","bind":"/newTask","inputType":"input","placeholder":"输入下一项工作","tooltip":"点击添加任务后会保留当前的勾选状态。"}}
+{"id":"actions","parentId":"tasks","type":"row","props":{"cols":2}}
+{"id":"add","parentId":"actions","type":"button","props":{"label":"添加任务","actionId":"addTask","context":{"text":"@path:/newTask","tasks":"@path:/tasks"}}}
+{"id":"save","parentId":"actions","type":"button","props":{"label":"保存进度","actionId":"saveTasks","context":{"tasks":"@path:/tasks"},"variant":"secondary"}}
+{"id":"insight","parentId":null,"type":"text","props":{"text":"本周还有 3 项待办。可以逐项勾选，再一次性保存进度。","variant":"agent"}}

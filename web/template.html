@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>个人工作台（Convo） · 离线预览</title>
+<meta name="description" content="Convo — Chat once. Reuse always · 聊一次，反复用。在浏览器里试用可交互的表单、图表和任务清单。">
+<meta name="application-name" content="Convo">
+<meta name="license" content="AGPL-3.0-only">
+<style>/* STYLES */</style>
+</head>
+<body>
+<div id="root"><div class="loading">正在打开 Convo…</div></div>
+<script>
+window.addEventListener('error', function(event) {
+  const el = document.querySelector('.loading')
+  if (el) el.textContent = '无法启动预览。请重新复制完整的 index.html，或打开 Convo.exe。' + (event.message || '')
+})
+</script>
+<!-- DEPENDENCIES -->
+<script type="application/json" id="convo-assets">ASSETS</script>
+<script>
+'use strict'
+/* RUNTIME */
+/* VIEWS */
+</script>
+</body>
+</html>

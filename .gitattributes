@@ -1,0 +1,22 @@
+* text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
+LICENSE text eol=lf
+Cargo.toml text eol=lf
+Cargo.lock text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.rc text eol=lf
+*.svg text eol=lf
+*.css text eol=lf
+*.rs text eol=lf
+*.json text eol=lf
+*.ndjson text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.txt text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.ico binary

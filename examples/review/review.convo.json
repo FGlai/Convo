@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "convo-weekly-review",
+      "name": "每周复盘",
+      "aliases": ["周复盘", "周记"],
+      "description": "记下本周目标、进展和卡点，下周回来核对行动。",
+      "icon": "notebook-pen",
+      "agentVisible": false,
+      "nodes": [
+        {"id":"form","type":"card","props":{"title":"每周复盘","subtitle":"先看上次的行动，再写本周学到的一件事。"}},
+        {"id":"when","parentId":"form","type":"row","props":{"cols":2}},
+        {"id":"date","parentId":"when","type":"field","props":{"label":"复盘日期","bind":"/date","inputType":"date","autoFill":"today"}},
+        {"id":"goal","parentId":"when","type":"field","props":{"label":"本周目标","bind":"/goal","placeholder":"例如 读完前两章并整理笔记"}},
+        {"id":"reflection","parentId":"form","type":"row","props":{"cols":2}},
+        {"id":"result","parentId":"reflection","type":"field","props":{"label":"完成情况","inputType":"textarea","bind":"/result","placeholder":"做了什么？留下了什么成果？"}},
+        {"id":"obstacle","parentId":"reflection","type":"field","props":{"label":"卡点与收获","inputType":"textarea","bind":"/obstacle","placeholder":"哪里卡住了？下次准备怎样处理？"}},
+        {"id":"next","parentId":"form","type":"field","props":{"label":"下周行动","bind":"/next","placeholder":"写下一个具体动作，例如 周一午休整理第二章的例题"}},
+        {"id":"save","parentId":"form","type":"button","props":{"label":"保存本周复盘","actionId":"save_local_form","required":["复盘日期","本周目标","下周行动"],"clearAfterSave":["复盘日期","本周目标","完成情况","卡点与收获","下周行动"],"context":{"复盘日期":"@path:/date","本周目标":"@path:/goal","完成情况":"@path:/result","卡点与收获":"@path:/obstacle","下周行动":"@path:/next"}}},
+        {"id":"history","parentId":"form","type":"divider","props":{"label":"最近 12 次复盘"}},
+        {"id":"reviews","parentId":"form","type":"table","props":{"sourceId":"save","columns":["复盘日期","本周目标","完成情况","卡点与收获","下周行动"],"limit":12}}
+      ]
+    }
+  ]
+}

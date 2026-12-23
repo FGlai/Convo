@@ -1,0 +1,10 @@
+{"id":"heading","parentId":null,"type":"text","props":{"text":"差旅申请","variant":"h1","subtitle":"费用审批　/　预算试算"}}
+{"id":"travel","parentId":null,"type":"card","props":{"title":"行程与费用","subtitle":"每日标准按每人住宿及市内交通合计。"}}
+{"id":"trip","parentId":"travel","type":"row","props":{"cols":3}}
+{"id":"city","parentId":"trip","type":"field","props":{"label":"目的地","bind":"/city","inputType":"select","options":["杭州","上海","深圳","成都"]}}
+{"id":"days","parentId":"trip","type":"field","props":{"label":"天数","bind":"/days","inputType":"number"}}
+{"id":"people","parentId":"trip","type":"field","props":{"label":"出行人数","bind":"/people","inputType":"number"}}
+{"id":"rail","parentId":"travel","type":"field","props":{"label":"往返交通总额（元）","bind":"/rail","inputType":"number","tooltip":"交通费单独计入，填写所有出行人的往返总额。"}}
+{"id":"reason","parentId":"travel","type":"field","props":{"label":"出行事由","bind":"/reason","inputType":"textarea","placeholder":"例如，客户现场培训"}}
+{"id":"estimate","parentId":"travel","type":"button","props":{"label":"计算预算","actionId":"estimate","context":{"city":"@path:/city","days":"@path:/days","people":"@path:/people","rail":"@path:/rail","reason":"@path:/reason"}}}
+{"id":"insight","parentId":null,"type":"text","props":{"text":"提交行程后将返回预算明细和审批表单。可打断生成，修改行程后再试算。","variant":"agent"}}

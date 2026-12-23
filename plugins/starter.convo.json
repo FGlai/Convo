@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+  {
+    "id": "homework",
+    "agentVisible": true,
+    "name": "作业登记 · 2 人",
+    "aliases": ["作业登记", "双人作业"],
+    "icon": "book-open",
+    "description": "并排填写两位小朋友的姓名、科目、作业、预计时长和完成状态。",
+    "nodes": [
+      {"id":"form","type":"card","props":{"title":"作业登记 · 2 人"}},
+      {"id":"completion","parentId":"form","type":"progress","props":{"label":"今日完成度","value":0,"aggregate":"completion","context":{"first":"@path:/first/done","second":"@path:/second/done"}}},
+      {"id":"children","parentId":"form","type":"row","props":{"cols":2}},
+      {"id":"first","parentId":"children","type":"card","props":{"title":"小朋友 1"}},
+      {"id":"first-name","parentId":"first","type":"field","props":{"label":"姓名","bind":"/first/name","inputType":"input"}},
+      {"id":"first-subject","parentId":"first","type":"field","props":{"label":"科目","bind":"/first/subject","inputType":"select","options":["语文","数学","英语","其他"]}},
+      {"id":"first-work","parentId":"first","type":"field","props":{"label":"作业内容","bind":"/first/work","inputType":"textarea"}},
+      {"id":"first-minutes","parentId":"first","type":"field","props":{"label":"预计时长（分钟）","bind":"/first/minutes","inputType":"number","min":0,"integer":true}},
+      {"id":"first-done","parentId":"first","type":"toggle","props":{"label":"今日已完成","bind":"/first/done","value":false}},
+      {"id":"second","parentId":"children","type":"card","props":{"title":"小朋友 2"}},
+      {"id":"second-name","parentId":"second","type":"field","props":{"label":"姓名","bind":"/second/name","inputType":"input"}},
+      {"id":"second-subject","parentId":"second","type":"field","props":{"label":"科目","bind":"/second/subject","inputType":"select","options":["语文","数学","英语","其他"]}},
+      {"id":"second-work","parentId":"second","type":"field","props":{"label":"作业内容","bind":"/second/work","inputType":"textarea"}},
+      {"id":"second-minutes","parentId":"second","type":"field","props":{"label":"预计时长（分钟）","bind":"/second/minutes","inputType":"number","min":0,"integer":true}},
+      {"id":"second-done","parentId":"second","type":"toggle","props":{"label":"今日已完成","bind":"/second/done","value":false}},
+      {"id":"save","parentId":"form","type":"button","props":{"label":"保存作业记录","actionId":"save_local_form","required":["小朋友 1 姓名","小朋友 1 作业","小朋友 2 姓名","小朋友 2 作业"],"context":{"小朋友 1 姓名":"@path:/first/name","小朋友 1 科目":"@path:/first/subject","小朋友 1 作业":"@path:/first/work","小朋友 1 时长":"@path:/first/minutes","小朋友 1 已完成":"@path:/first/done","小朋友 2 姓名":"@path:/second/name","小朋友 2 科目":"@path:/second/subject","小朋友 2 作业":"@path:/second/work","小朋友 2 时长":"@path:/second/minutes","小朋友 2 已完成":"@path:/second/done"}}}
+    ]
+  },
+  {
+    "id": "visitors",
+    "agentVisible": true,
+    "name": "访客登记",
+    "icon": "user",
+    "description": "登记来访人、单位、访客人数、来访时间和到访事由。",
+    "nodes": [
+      {"id":"form","type":"card","props":{"title":"访客登记"}},
+      {"id":"details","parentId":"form","type":"row","props":{"cols":2}},
+      {"id":"name","parentId":"details","type":"field","props":{"label":"来访人","bind":"/name","inputType":"input"}},
+      {"id":"organization","parentId":"details","type":"field","props":{"label":"来访单位","bind":"/organization","inputType":"input"}},
+      {"id":"time","parentId":"details","type":"field","props":{"label":"来访时间","bind":"/time","inputType":"datetime"}},
+      {"id":"group","parentId":"details","type":"field","props":{"label":"访客人数","bind":"/count","inputType":"number","value":1,"min":1,"integer":true}},
+      {"id":"reason","parentId":"form","type":"field","props":{"label":"到访事由","bind":"/reason","inputType":"textarea"}},
+      {"id":"save","parentId":"form","type":"button","props":{"label":"保存访客记录","actionId":"save_local_form","required":["来访人","来访时间"],"context":{"来访人":"@path:/name","来访单位":"@path:/organization","来访时间":"@path:/time","访客人数":"@path:/count","到访事由":"@path:/reason"}}}
+    ]
+  },
+  {
+    "id": "expenses",
+    "agentVisible": true,
+    "name": "费用报销",
+    "icon": "receipt",
+    "description": "按笔登记费用，自动统计最近 120 笔记录的总额和均值，查看趋势与明细。",
+    "nodes": [
+      {"id":"form","type":"card","props":{"title":"费用报销"}},
+      {"id":"details","parentId":"form","type":"row","props":{"cols":2}},
+      {"id":"owner","parentId":"details","type":"field","props":{"label":"报销人","bind":"/owner","inputType":"input"}},
+      {"id":"category","parentId":"details","type":"field","props":{"label":"费用分类","bind":"/category","inputType":"select","options":["交通","住宿","餐费","办公","其他"]}},
+      {"id":"amount","parentId":"details","type":"field","props":{"label":"金额（元）","bind":"/amount","inputType":"number","min":0.01}},
+      {"id":"date","parentId":"details","type":"field","props":{"label":"发生日期","bind":"/date","inputType":"date"}},
+      {"id":"reason","parentId":"form","type":"field","props":{"label":"报销事由","bind":"/reason","inputType":"textarea"}},
+      {"id":"receipt","parentId":"form","type":"toggle","props":{"label":"已取得凭证","bind":"/receipt","value":false}},
+      {"id":"save","parentId":"form","type":"button","props":{"label":"保存报销记录","actionId":"save_local_form","required":["报销人","金额","报销事由"],"context":{"报销人":"@path:/owner","费用分类":"@path:/category","金额":"@path:/amount","发生日期":"@path:/date","报销事由":"@path:/reason","已取得凭证":"@path:/receipt"}}},
+      {"id":"summary","parentId":"form","type":"divider","props":{"label":"本机记录 · 最近 120 笔"}},
+      {"id":"totals","parentId":"form","type":"row","props":{"cols":3}},
+      {"id":"count","parentId":"totals","type":"metric","props":{"label":"已登记","sourceId":"save","aggregate":"count","unit":" 笔"}},
+      {"id":"total","parentId":"totals","type":"metric","props":{"label":"报销总额（元）","sourceId":"save","aggregate":"sum","column":"金额","precision":2}},
+      {"id":"average","parentId":"totals","type":"metric","props":{"label":"平均每笔（元）","sourceId":"save","aggregate":"average","column":"金额","precision":2}},
+      {"id":"trend","parentId":"form","type":"chart","props":{"sourceId":"save","x":"费用分类","y":"金额","legend":"按登记顺序排列","unit":"元","limit":30}},
+      {"id":"recent","parentId":"form","type":"table","props":{"sourceId":"save","columns":["发生日期","报销人","费用分类","金额","已取得凭证"],"limit":8}}
+    ]
+  },
+  {
+    "id": "handover",
+    "agentVisible": true,
+    "name": "任务交接",
+    "icon": "list-checks",
+    "description": "登记任务、负责人、优先级、截止日期，以及交接说明和完成状态。",
+    "nodes": [
+      {"id":"form","type":"card","props":{"title":"任务交接"}},
+      {"id":"task","parentId":"form","type":"field","props":{"label":"任务名称","bind":"/task","inputType":"input"}},
+      {"id":"details","parentId":"form","type":"row","props":{"cols":3}},
+      {"id":"owner","parentId":"details","type":"field","props":{"label":"负责人","bind":"/owner","inputType":"input"}},
+      {"id":"priority","parentId":"details","type":"field","props":{"label":"优先级","bind":"/priority","inputType":"select","options":["中","高","低"]}},
+      {"id":"due","parentId":"details","type":"field","props":{"label":"截止日期","bind":"/due","inputType":"date"}},
+      {"id":"notes","parentId":"form","type":"field","props":{"label":"交接说明","bind":"/notes","inputType":"textarea"}},
+      {"id":"done","parentId":"form","type":"toggle","props":{"label":"已完成","bind":"/done","value":false}},
+      {"id":"save","parentId":"form","type":"button","props":{"label":"保存交接记录","actionId":"save_local_form","required":["任务名称","负责人"],"context":{"任务名称":"@path:/task","负责人":"@path:/owner","优先级":"@path:/priority","截止日期":"@path:/due","交接说明":"@path:/notes","已完成":"@path:/done"}}}
+    ]
+  },
+  {
+    "id": "registration",
+    "agentVisible": true,
+    "name": "活动报名",
+    "icon": "calendar",
+    "description": "录入活动名称、联系人、联系方式、报名人数和特殊安排。",
+    "nodes": [
+      {"id":"form","type":"card","props":{"title":"活动报名"}},
+      {"id":"event","parentId":"form","type":"field","props":{"label":"活动名称","bind":"/event","inputType":"input"}},
+      {"id":"details","parentId":"form","type":"row","props":{"cols":2}},
+      {"id":"name","parentId":"details","type":"field","props":{"label":"联系人","bind":"/name","inputType":"input"}},
+      {"id":"contact","parentId":"details","type":"field","props":{"label":"联系方式","bind":"/contact","inputType":"input"}},
+      {"id":"count","parentId":"details","type":"field","props":{"label":"报名人数","bind":"/count","inputType":"number","value":1,"min":1,"integer":true}},
+      {"id":"confirmed","parentId":"details","type":"toggle","props":{"label":"已确认出席","bind":"/confirmed","value":false}},
+      {"id":"notes","parentId":"form","type":"field","props":{"label":"特殊安排","bind":"/notes","inputType":"textarea"}},
+      {"id":"save","parentId":"form","type":"button","props":{"label":"保存报名记录","actionId":"save_local_form","required":["活动名称","联系人","联系方式"],"context":{"活动名称":"@path:/event","联系人":"@path:/name","联系方式":"@path:/contact","报名人数":"@path:/count","已确认出席":"@path:/confirmed","特殊安排":"@path:/notes"}}}
+    ]
+  }
+  ]
+}

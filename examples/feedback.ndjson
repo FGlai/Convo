@@ -1,0 +1,5 @@
+{"id":"feedback","parentId":null,"type":"card","props":{"title":"界面反馈","subtitle":"填写一条建议，点击按钮后在本地查看本次提交的数据。"}}
+{"id":"topic","parentId":"feedback","type":"field","props":{"label":"改进方向","inputType":"select","options":["流式渲染","组件模板","桌面悬浮"],"bind":"/feedback/topic"}}
+{"id":"message","parentId":"feedback","type":"field","props":{"label":"建议","inputType":"textarea","placeholder":"希望增加什么能力？","bind":"/feedback/content"}}
+{"id":"draft","parentId":"feedback","type":"field","props":{"label":"个人笔记","tooltip":"本次提交只包含改进方向和建议。","bind":"/feedback/private"}}
+{"id":"preview","parentId":"feedback","type":"button","props":{"label":"预览提交","actionId":"echo","confirm":"核对本次提交内容","context":{"改进方向":"@path:/feedback/topic","建议":"@path:/feedback/content"}}}

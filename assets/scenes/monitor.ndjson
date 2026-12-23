@@ -1,0 +1,13 @@
+{"id":"heading","parentId":null,"type":"text","props":{"text":"服务监控","variant":"h1","subtitle":"华东集群　/　最近 30 分钟","actionLabel":"刷新采样","actionId":"sample","context":{}}}
+{"id":"metrics","parentId":null,"type":"row","props":{"cols":3}}
+{"id":"p95","parentId":"metrics","type":"metric","props":{"label":"P95 延迟","value":"182 ms","delta":"+14 ms","tone":"warn","spark":[51,56,48,86,42,58,83,59,105,87,71]}}
+{"id":"rps","parentId":"metrics","type":"metric","props":{"label":"每秒请求","value":"2,408","delta":"+11%","tone":"up","spark":[12,20,22,10,15,26,24,32,56,47,52]}}
+{"id":"uptime","parentId":"metrics","type":"metric","props":{"label":"可用性","value":"99.98%","delta":"+0.01%","tone":"info","spark":[50,50,48,50,50,50,50,50,48,50,50,50]}}
+{"id":"latency","parentId":null,"type":"card","props":{"title":"请求延迟"}}
+{"id":"samples","parentId":"latency","type":"chart","props":{"unit":"ms","legend":"P95","data":[{"label":"10:00","value":142},{"label":"10:05","value":176},{"label":"10:10","value":133},{"label":"10:15","value":219},{"label":"10:20","value":161},{"label":"10:25","value":206},{"label":"10:30","value":182}]}}
+{"id":"rule","parentId":null,"type":"card","props":{"title":"告警规则"}}
+{"id":"form","parentId":"rule","type":"row","props":{"cols":2}}
+{"id":"service","parentId":"form","type":"field","props":{"label":"服务","bind":"/service","inputType":"select","options":["订单服务","支付网关","商品检索"]}}
+{"id":"limit","parentId":"form","type":"field","props":{"label":"延迟上限（ms）","bind":"/threshold","inputType":"number","tooltip":"当前读数高于上限时会产生一条告警。"}}
+{"id":"check","parentId":"rule","type":"button","props":{"label":"检测阈值","actionId":"threshold","context":{"limit":"@path:/threshold","service":"@path:/service"}}}
+{"id":"insight","parentId":null,"type":"text","props":{"text":"持续采样会原位更新曲线。按 Esc 可中断，调整阈值后点击检测。","variant":"agent"}}

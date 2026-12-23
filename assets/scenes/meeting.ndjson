@@ -1,0 +1,10 @@
+{"id":"heading","parentId":null,"type":"text","props":{"text":"会议纪要","variant":"h1","subtitle":"项目协作　/　产品周会"}}
+{"id":"meeting","parentId":null,"type":"card","props":{"title":"会议记录","subtitle":"把记录转成可追踪的行动项。"}}
+{"id":"people","parentId":"meeting","type":"avatar","props":{"name":"产品周会","subtitle":"许言 · 陈默 · 林一　/　25 分钟","badge":"已结束"}}
+{"id":"decisions","parentId":"meeting","type":"list","props":{"items":["先向 12 家企业开放新版本试用","收集反馈后再扩大开放范围"]}}
+{"id":"div","parentId":"meeting","type":"divider","props":{"label":"行动项"}}
+{"id":"owner","parentId":"meeting","type":"field","props":{"label":"负责人","bind":"/owner","inputType":"select","options":["许言","陈默","林一"]}}
+{"id":"brief","parentId":"meeting","type":"field","props":{"label":"工作内容","bind":"/brief","inputType":"textarea"}}
+{"id":"urgent","parentId":"meeting","type":"toggle","props":{"label":"标为紧急","bind":"/urgent"}}
+{"id":"assign","parentId":"meeting","type":"button","props":{"label":"创建行动项","actionId":"assign","context":{"owner":"@path:/owner","brief":"@path:/brief","urgent":"@path:/urgent"},"confirm":"确认创建行动项？"}}
+{"id":"insight","parentId":null,"type":"text","props":{"text":"可以先修改负责人和工作内容，提交后会生成一张行动卡片。","variant":"agent"}}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "ledger",
+      "agentVisible": true,
+      "name": "日常支出账本",
+      "quickLabel": "记账",
+      "aliases": ["账本","个人账本","支出记录","日常开支"],
+      "icon": "receipt",
+      "description": "逐笔记账，按消费日期汇总本月开支和月度走势。",
+      "nodes": [
+        {"id":"form","type":"card","props":{"title":"日常支出账本","subtitle":"逐笔记账，按消费日期汇总本月开支和月度走势。"}},
+        {"id":"entry","parentId":"form","type":"row","props":{"cols":2}},
+        {"id":"date","parentId":"entry","type":"field","props":{"label":"日期","bind":"/date","inputType":"date","autoFill":"today"}},
+        {"id":"amount","parentId":"entry","type":"field","props":{"label":"金额（元）","bind":"/amount","inputType":"number","min":0.01,"max":100000000,"integer":false}},
+        {"id":"category","parentId":"entry","type":"field","props":{"label":"分类","bind":"/category","inputType":"select","options":["餐饮","交通","居家","购物","健康","学习","娱乐","其他"]}},
+        {"id":"note","parentId":"entry","type":"field","props":{"label":"备注","bind":"/note","inputType":"input","placeholder":"选填，可按关键词找回"}},
+        {"id":"save","parentId":"form","type":"button","props":{"label":"记一笔","actionId":"save_local_form","required":["日期","金额（元）","分类"],"clearAfterSave":["日期","金额（元）","备注"],"context":{"日期":"@path:/date","金额（元）":"@path:/amount","分类":"@path:/category","备注":"@path:/note"}}},
+        {"id":"stats","parentId":"form","type":"row","props":{"cols":3}},
+        {"id":"month","parentId":"stats","type":"metric","props":{"label":"本月支出（元）","sourceId":"save","scope":"thisMonth","dateColumn":"日期","aggregate":"sum","column":"金额（元）","precision":2}},
+        {"id":"times","parentId":"stats","type":"metric","props":{"label":"本月笔数","sourceId":"save","scope":"thisMonth","dateColumn":"日期","aggregate":"count"}},
+        {"id":"total","parentId":"stats","type":"metric","props":{"label":"累计支出（元）","sourceId":"save","scope":"all","aggregate":"sum","column":"金额（元）","precision":2}},
+        {"id":"trend","parentId":"form","type":"chart","props":{"sourceId":"save","scope":"all","bucket":"month","chartStyle":"bar","aggregate":"sum","x":"日期","y":"金额（元）","limit":12,"legend":"每月支出 · 最近 12 个有记录的月份","unit":"元"}},
+        {"id":"details","parentId":"form","type":"divider","props":{"label":"最近录入 · 最多 8 条"}},
+        {"id":"recent","parentId":"form","type":"table","props":{"sourceId":"save","columns":["日期","分类","金额（元）","备注"],"limit":8}},
+        {"id":"breakdown","parentId":"form","type":"chart","props":{"sourceId":"save","scope":"thisMonth","dateColumn":"日期","bucket":"category","chartStyle":"bar","aggregate":"sum","x":"分类","y":"金额（元）","legend":"本月分类支出","unit":"元"}}
+      ]
+    },
+    {
+      "id": "focus",
+      "agentVisible": true,
+      "name": "专注日志",
+      "quickLabel": "专注",
+      "aliases": ["专注时间","学习日志","学习时长"],
+      "icon": "timer",
+      "description": "记录每段专注时间，回顾近期每天的投入。",
+      "nodes": [
+        {"id":"form","type":"card","props":{"title":"专注日志","subtitle":"记录每段专注时间，回顾近期每天的投入。"}},
+        {"id":"entry","parentId":"form","type":"row","props":{"cols":2}},
+        {"id":"date","parentId":"entry","type":"field","props":{"label":"日期","bind":"/date","inputType":"date","autoFill":"today"}},
+        {"id":"minutes","parentId":"entry","type":"field","props":{"label":"分钟","bind":"/minutes","inputType":"number","min":1,"max":1440,"integer":true}},
+        {"id":"project","parentId":"entry","type":"field","props":{"label":"项目","bind":"/project","inputType":"input","placeholder":"正在学习或推进的事情"}},
+        {"id":"outcome","parentId":"entry","type":"field","props":{"label":"完成内容","bind":"/outcome","inputType":"input","placeholder":"这一段的成果"}},
+        {"id":"save","parentId":"form","type":"button","props":{"label":"记录专注","actionId":"save_local_form","required":["日期","项目","分钟"],"clearAfterSave":["日期","分钟","完成内容"],"context":{"日期":"@path:/date","分钟":"@path:/minutes","项目":"@path:/project","完成内容":"@path:/outcome"}}},
+        {"id":"stats","parentId":"form","type":"row","props":{"cols":3}},
+        {"id":"month","parentId":"stats","type":"metric","props":{"label":"本月分钟","sourceId":"save","scope":"thisMonth","dateColumn":"日期","aggregate":"sum","column":"分钟"}},
+        {"id":"average","parentId":"stats","type":"metric","props":{"label":"平均每次（分钟）","sourceId":"save","scope":"all","aggregate":"average","column":"分钟","precision":1}},
+        {"id":"sessions","parentId":"stats","type":"metric","props":{"label":"累计次数","sourceId":"save","scope":"all","aggregate":"count"}},
+        {"id":"trend","parentId":"form","type":"chart","props":{"sourceId":"save","scope":"all","bucket":"day","aggregate":"sum","x":"日期","y":"分钟","limit":14,"legend":"每天专注 · 最近 14 个有记录的日期","unit":"分钟"}},
+        {"id":"details","parentId":"form","type":"divider","props":{"label":"最近录入 · 最多 8 条"}},
+        {"id":"recent","parentId":"form","type":"table","props":{"sourceId":"save","columns":["日期","项目","分钟","完成内容"],"limit":8}}
+      ]
+    },
+    {
+      "id": "reading",
+      "agentVisible": true,
+      "name": "阅读手记",
+      "quickLabel": "阅读",
+      "aliases": ["读书记录","阅读日志","阅读记录"],
+      "icon": "book-open",
+      "description": "同一本书可以连续登记，按月统计阅读量并保留摘记。",
+      "nodes": [
+        {"id":"form","type":"card","props":{"title":"阅读手记","subtitle":"同一本书可以连续登记，按月统计阅读量并保留摘记。"}},
+        {"id":"entry","parentId":"form","type":"row","props":{"cols":2}},
+        {"id":"date","parentId":"entry","type":"field","props":{"label":"日期","bind":"/date","inputType":"date","autoFill":"today"}},
+        {"id":"book","parentId":"entry","type":"field","props":{"label":"书名","bind":"/book","inputType":"input"}},
+        {"id":"pages","parentId":"entry","type":"field","props":{"label":"本次页数","bind":"/pages","inputType":"number","min":1,"max":100000,"integer":true}},
+        {"id":"excerpt","parentId":"entry","type":"field","props":{"label":"摘记","bind":"/excerpt","inputType":"input","placeholder":"选填，记录一个想法"}},
+        {"id":"save","parentId":"form","type":"button","props":{"label":"保存阅读记录","actionId":"save_local_form","required":["日期","书名","本次页数"],"clearAfterSave":["日期","本次页数","摘记"],"context":{"日期":"@path:/date","书名":"@path:/book","本次页数":"@path:/pages","摘记":"@path:/excerpt"}}},
+        {"id":"stats","parentId":"form","type":"row","props":{"cols":3}},
+        {"id":"month","parentId":"stats","type":"metric","props":{"label":"本月页数","sourceId":"save","scope":"thisMonth","dateColumn":"日期","aggregate":"sum","column":"本次页数"}},
+        {"id":"pages-total","parentId":"stats","type":"metric","props":{"label":"累计页数","sourceId":"save","scope":"all","aggregate":"sum","column":"本次页数"}},
+        {"id":"sessions","parentId":"stats","type":"metric","props":{"label":"阅读次数","sourceId":"save","scope":"all","aggregate":"count"}},
+        {"id":"trend","parentId":"form","type":"chart","props":{"sourceId":"save","scope":"all","bucket":"month","aggregate":"sum","x":"日期","y":"本次页数","limit":12,"legend":"每月阅读页数 · 最近 12 个有记录的月份","unit":"页"}},
+        {"id":"details","parentId":"form","type":"divider","props":{"label":"最近录入 · 最多 8 条"}},
+        {"id":"recent","parentId":"form","type":"table","props":{"sourceId":"save","columns":["日期","书名","本次页数","摘记"],"limit":8}}
+      ]
+    },
+    {
+      "id": "exercise",
+      "agentVisible": true,
+      "name": "运动日志",
+      "quickLabel": "运动",
+      "aliases": ["运动记录","运动打卡"],
+      "icon": "activity",
+      "description": "记录训练类型、用时与感受，按日期回顾运动量。",
+      "nodes": [
+        {"id":"form","type":"card","props":{"title":"运动日志","subtitle":"记录训练类型、用时与感受，按日期回顾运动量。"}},
+        {"id":"entry","parentId":"form","type":"row","props":{"cols":2}},
+        {"id":"date","parentId":"entry","type":"field","props":{"label":"日期","bind":"/date","inputType":"date","autoFill":"today"}},
+        {"id":"sport","parentId":"entry","type":"field","props":{"label":"运动项目","bind":"/sport","inputType":"select","options":["散步","跑步","骑行","游泳","力量训练","球类","瑜伽","其他"]}},
+        {"id":"minutes","parentId":"entry","type":"field","props":{"label":"时长（分钟）","bind":"/minutes","inputType":"number","min":1,"max":1440,"integer":true}},
+        {"id":"feeling","parentId":"entry","type":"field","props":{"label":"训练感受","bind":"/feeling","inputType":"input","placeholder":"选填，如配速、重量或体感"}},
+        {"id":"save","parentId":"form","type":"button","props":{"label":"记录运动","actionId":"save_local_form","required":["日期","运动项目","时长（分钟）"],"clearAfterSave":["日期","时长（分钟）","训练感受"],"context":{"日期":"@path:/date","运动项目":"@path:/sport","时长（分钟）":"@path:/minutes","训练感受":"@path:/feeling"}}},
+        {"id":"stats","parentId":"form","type":"row","props":{"cols":3}},
+        {"id":"month","parentId":"stats","type":"metric","props":{"label":"本月分钟","sourceId":"save","scope":"thisMonth","dateColumn":"日期","aggregate":"sum","column":"时长（分钟）"}},
+        {"id":"times","parentId":"stats","type":"metric","props":{"label":"本月次数","sourceId":"save","scope":"thisMonth","dateColumn":"日期","aggregate":"count"}},
+        {"id":"total","parentId":"stats","type":"metric","props":{"label":"累计分钟","sourceId":"save","scope":"all","aggregate":"sum","column":"时长（分钟）"}},
+        {"id":"trend","parentId":"form","type":"chart","props":{"sourceId":"save","scope":"all","bucket":"day","aggregate":"sum","x":"日期","y":"时长（分钟）","limit":21,"legend":"每天运动时长 · 最近 21 个有记录的日期","unit":"分钟"}},
+        {"id":"details","parentId":"form","type":"divider","props":{"label":"最近录入 · 最多 8 条"}},
+        {"id":"recent","parentId":"form","type":"table","props":{"sourceId":"save","columns":["日期","运动项目","时长（分钟）","训练感受"],"limit":8}},
+        {"id":"breakdown","parentId":"form","type":"chart","props":{"sourceId":"save","scope":"thisMonth","dateColumn":"日期","bucket":"category","chartStyle":"bar","aggregate":"sum","x":"运动项目","y":"时长（分钟）","legend":"本月各项目用时","unit":"分钟"}}
+      ]
+    }
+  ]
+}

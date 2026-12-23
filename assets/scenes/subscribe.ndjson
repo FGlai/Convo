@@ -1,0 +1,10 @@
+{"id":"heading","parentId":null,"type":"text","props":{"text":"团队订阅","variant":"h1","subtitle":"工作空间　/　开通团队席位"}}
+{"id":"order","parentId":null,"type":"card","props":{"title":"订阅信息","subtitle":"先核对方案与席位，提交前可再次确认。"}}
+{"id":"email","parentId":"order","type":"field","props":{"label":"账单邮箱","bind":"/email","inputType":"input","placeholder":"name@company.com","tooltip":"用于接收账单和续费通知。此演示不会发送邮件。"}}
+{"id":"details","parentId":"order","type":"row","props":{"cols":2}}
+{"id":"plan","parentId":"details","type":"field","props":{"label":"套餐","bind":"/plan","inputType":"select","options":["基础版","专业版","企业版"]}}
+{"id":"seats","parentId":"details","type":"field","props":{"label":"席位数量","bind":"/seats","inputType":"number","tooltip":"请填写 1 至 500 之间的整数。"}}
+{"id":"note","parentId":"order","type":"field","props":{"label":"备注","bind":"/note","inputType":"textarea","placeholder":"发票抬头、团队名称或特殊要求（可选）"}}
+{"id":"renew","parentId":"order","type":"toggle","props":{"label":"到期前 7 天提醒我","bind":"/renew"}}
+{"id":"submit","parentId":"order","type":"button","props":{"label":"提交订阅","actionId":"createSubscription","context":{"email":"@path:/email","plan":"@path:/plan","seats":"@path:/seats","note":"@path:/note","renew":"@path:/renew"},"confirm":"确认提交团队订阅？"}}
+{"id":"insight","parentId":null,"type":"text","props":{"text":"本次操作只进行模拟校验，不会扣款。邮箱留空可查看失败提示，补全后可再次提交。","variant":"agent"}}

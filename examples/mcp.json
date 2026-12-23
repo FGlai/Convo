@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "convo": {
+      "command": "C:\\Apps\\Convo\\Convo.exe",
+      "args": ["--mcp"]
+    }
+  }
+}

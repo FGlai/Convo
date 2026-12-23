@@ -1,0 +1,61 @@
+@page{size:A4;margin:0}
+html,body{margin:0;padding:0;background:white;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{display:flex;flex-direction:column;width:210mm;height:296.8mm;padding:11.5mm 16.5mm 9mm;break-after:page}
+.sheet:last-child{break-after:auto}
+.line-top,.line-bottom{display:flex;align-items:center;gap:10px;font-size:12px;color:#526581;flex:none;line-height:1.4}
+.line-top{border-bottom:1px solid #dae2f2;padding-bottom:13px;margin-bottom:20px}
+.line-top b{font:700 18px "Segoe UI",sans-serif;color:var(--ink)}
+.line-top .logo{width:27px;height:27px;border-radius:8px}
+.line-top .category{margin-left:auto;font-weight:bold;letter-spacing:.07em;color:var(--accent)}
+.line-bottom{border-top:1px solid #dae2f2;padding-top:11px;margin-top:auto;justify-content:space-between;font:12px "Segoe UI","Microsoft YaHei UI",sans-serif}
+.line-bottom b{color:var(--accent);font-size:14px}
+.paper-body{font-size:16px;line-height:1.76;flex:1;min-height:0;overflow-wrap:anywhere}
+.paper-body h2{font-size:1.54em;color:#152e58;line-height:1.5;margin:1.06em 0 .54em;letter-spacing:.025em}
+.paper-body h2:first-child{margin-top:0}
+.paper-body h3{font-size:1.13em;line-height:1.6;margin:1.1em 0 .34em;color:var(--accent)}
+.paper-body>h3:first-child{margin-top:0;font-size:1.38em;color:#152e58}
+.paper-body #guide-1~.table td:first-child{min-width:197px;white-space:nowrap}
+.paper-body #guide-7~.table td:first-child{width:43%}
+.paper-body #guide-7~.table code{white-space:nowrap;font-size:.88em}
+.entry-page p:nth-last-child(2){float:left;width:38%}
+.entry-page figure:last-child{float:right;width:58%;margin-bottom:0}
+.paper-body p{margin:.56em 0}
+.paper-body .table{overflow:visible;margin:.82em 0;border-radius:9px}
+.paper-body table{font-size:.93em;line-height:1.62;table-layout:auto}
+.paper-body td,.paper-body th{padding:.56em .68em;white-space:normal}
+.paper-body td:first-child{width:28%;min-width:90px}
+.paper-body th{color:#234789;background:#edf3ff}
+.paper-body tr:first-of-type th:first-of-type{border-top-left-radius:9px}
+.paper-body tr:first-of-type th:last-of-type{border-top-right-radius:9px}
+.paper-body pre{font-size:.9em;line-height:1.6;background:#f2f6fd;color:#1b3259;border:1px solid #dce4f3;padding:12px 15px}
+.paper-body pre code{font-size:1em}
+.paper-body ol,.paper-body ul{margin:.58em 0}
+.paper-body li{margin:.43em 0}
+.paper-body blockquote{margin:.74em 0;padding:.8em 1.2em}
+.paper-body figure{margin:1em 0}
+.paper-body img{max-height:var(--figure,111mm);height:auto;max-width:100%;object-fit:contain;box-shadow:none;border:1px solid #ced9eb}
+.paper-body figcaption{font-size:.82em;line-height:1.38;margin:.56em 0 0}
+.paper-body a{color:#224cae}
+.paper-body .local{color:#324566;font-weight:600}
+.paper-body.compact{line-height:1.62}
+.compact td,.compact th{padding:.41em .55em}
+.compact h3{margin-top:.85em}
+.compact li{margin:.33em 0}
+.compact .table,.compact figure{margin:.67em 0}
+.compact p{margin:.46em 0}
+.print-hero{background:linear-gradient(115deg,#132444,#24448e);border-radius:20px;padding:32px 34px;position:relative;overflow:hidden;color:white;margin:6px 0 20px}
+.print-hero .emblem{position:absolute;right:24px;top:46px;width:166px;height:166px;opacity:.19;transform:rotate(-9deg)}
+.print-hero .eyebrow{font-size:13px;letter-spacing:.14em;color:#c7d9ff;font-weight:bold}
+.print-hero h1{font-size:34px;letter-spacing:.05em;margin:16px 0 10px}
+.print-hero .slogan{font-size:19px;font-weight:bold}
+.print-hero .slogan-en{font-size:14px;color:#dfe9ff}
+.paper-body .intro{font-size:16px;margin:16px 0 22px}
+.index-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.index-group{break-inside:avoid;margin-bottom:20px}
+.index-group h3{font-size:16px;margin:0 0 4px;line-height:2;color:#2445a4;font-weight:bold}
+.index-group a{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 0;border-bottom:1px solid #e3e9f4;color:var(--ink);font-size:14.2px;line-height:1.56}
+.index-group a span{font-weight:bold;font-size:12px;color:#335cce}
+.index-group a:hover{text-decoration:none}
+.index-help{font-size:14px;color:#314769;background:#edf3ff;border-radius:11px;padding:16px 20px;line-height:1.75}
+.index-help b{color:#1c449d}
+@media print{.sheet{break-inside:avoid}.line-top,.line-bottom{display:flex!important}}

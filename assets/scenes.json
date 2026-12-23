@@ -1,0 +1,78 @@
+[
+  {
+    "id": "revenue",
+    "label": "营收分析",
+    "icon": "chart-pie",
+    "initial": {
+      "/region": "全部区域",
+      "/memo": ""
+    }
+  },
+  {
+    "id": "persona",
+    "label": "客户画像",
+    "icon": "user",
+    "initial": {
+      "/priority": "高",
+      "/contact": "预约演示",
+      "/memo": ""
+    }
+  },
+  {
+    "id": "tasks",
+    "label": "任务清单",
+    "icon": "circle-check",
+    "initial": {
+      "/newTask": ""
+    }
+  },
+  {
+    "id": "subscribe",
+    "label": "订阅申请",
+    "icon": "file-text",
+    "initial": {
+      "/email": "",
+      "/plan": "专业版",
+      "/seats": 10,
+      "/note": "",
+      "/renew": true
+    }
+  },
+  {
+    "id": "monitor",
+    "label": "服务监控",
+    "icon": "cpu",
+    "initial": {
+      "/service": "订单服务",
+      "/threshold": 200
+    }
+  },
+  {
+    "id": "travel",
+    "label": "差旅审批",
+    "icon": "map",
+    "initial": {
+      "/city": "杭州",
+      "/days": 3,
+      "/people": 2,
+      "/rail": 1260,
+      "/reason": ""
+    }
+  },
+  {
+    "id": "meeting",
+    "label": "会议纪要",
+    "icon": "calendar",
+    "initial": {
+      "/owner": "许言",
+      "/brief": "周五前确认企业客户试用名单，周一完成首轮回访。",
+      "/urgent": false
+    }
+  },
+  {
+    "id": "blank",
+    "label": "空白画布",
+    "icon": "square",
+    "initial": {}
+  }
+]

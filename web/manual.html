@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Convo · 个人工作台使用手册</title>
+<meta name="description" content="聊一次，反复用。查阅工具制作、页面管理、快捷键、故障排查与数据恢复。">
+<style>
+:root{--ink:#172741;--muted:#50627f;--accent:#2653d5;--edge:#dce4f1;--soft:#f0f5ff;--paper:#fff;--code:#edf2fa;--bg:#f8fafd;font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.82}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{background:var(--paper);border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:3}
+.wrapper{max-width:1272px;margin:auto;padding:0 34px}
+.bar,.brand,.search,.heading,.pager{display:flex;align-items:center;gap:14px}
+.bar{height:78px;justify-content:space-between}
+.brand{font-size:23px;font-weight:700;letter-spacing:-.5px;color:var(--ink);gap:10px}
+.brand:hover{text-decoration:none}
+.logo{width:34px;height:34px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logo svg{width:100%;height:100%}
+.subtitle{color:var(--muted);font-size:14px;letter-spacing:.02em;font-weight:400;border-left:1px solid var(--edge);padding-left:15px;margin-left:5px}
+.search{background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:5px 11px;gap:9px;width:min(42vw,375px)}
+.search:focus-within{outline:3px solid #507bff36;border-color:var(--accent)}
+input{border:0;background:none;min-width:0;width:100%;flex:1;padding:6px 0;font:inherit;font-size:14px;color:var(--ink);outline:none}
+input::placeholder{color:var(--muted)}
+kbd{font:12px "Segoe UI",sans-serif;color:var(--muted);border:1px solid var(--edge);background:var(--paper);border-radius:5px;padding:4px 6px}
+.layout{display:grid;grid-template-columns:249px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:79px;max-height:calc(100vh - 79px);padding:28px 9px 70px 0;overflow-y:auto;align-self:start;scrollbar-width:thin}
+nav strong{display:block;color:var(--ink);margin:17px 0 6px 12px;font-size:13px;letter-spacing:.03em}
+nav a{display:block;color:var(--muted);font-size:14px;line-height:1.6;border-radius:7px;padding:7px 12px;margin-bottom:2px}
+nav a:hover,nav a.selected{background:#e6eeff;color:#1f4ac6;text-decoration:none}
+nav a.selected{font-weight:600;box-shadow:inset 3px 0 var(--accent)}
+main{min-width:0;max-width:883px;padding:34px 0 54px;overflow-wrap:anywhere}
+.cover{border-radius:20px;overflow:hidden;background:linear-gradient(113deg,#132444,#23418c);color:white;position:relative;isolation:isolate;padding:32px 38px}
+.cover:after,.cover:before{content:"";position:absolute;border:1px solid #b7d0ff6b;border-radius:45px;transform:rotate(-30deg);width:328px;height:189px;right:-86px;top:87px;z-index:-1;background:#9ebfff17}
+.cover:before{right:-35px;top:50px}
+.cover small{color:#c6daff;font-size:13px;font-weight:600;letter-spacing:.06em}
+.cover h1{margin:11px 0 4px;font-size:clamp(29px,3vw,39px);letter-spacing:.03em;line-height:1.35}
+.cover p{margin:0;color:#d8e5ff;font-size:17px}
+.jump{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.jump a{font-size:14px;color:white;border:1px solid #ffffff63;border-radius:8px;padding:5px 12px}
+.jump a:first-child{background:white;color:#143a97;font-weight:600}
+.jump a:hover{outline:2px solid #ffffff80;text-decoration:none}
+.chapter{font-size:14px;letter-spacing:.06em;color:var(--accent);padding:0;margin:36px 0 14px}
+section{scroll-margin-top:98px;background:var(--paper);border:1px solid var(--edge);border-radius:16px;padding:28px 35px;margin:0 0 20px}
+section :first-child{margin-top:0}section :last-child{margin-bottom:0}
+h2,h3{line-height:1.45;letter-spacing:.01em}h2{font-size:24px;margin:0 0 16px}
+h3{font-size:18px;margin:27px 0 8px}
+p{margin:13px 0}ol,ul{padding-left:1.5em}li{padding-left:.2em;margin:7px 0}li::marker{color:var(--accent);font-weight:bold}
+pre,code{font: .93em/1.66 Consolas,"Microsoft YaHei UI",monospace}
+code{background:var(--code);padding:2px 5px;border-radius:5px}
+pre{overflow:auto;padding:16px 18px;background:#142441;color:#e5efff;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{padding:0;background:none}
+blockquote{background:var(--soft);margin:18px 0;border-left:4px solid var(--accent);border-radius:0 9px 9px 0;padding:13px 18px}
+figure{margin:22px 0;text-align:center}
+img{vertical-align:top;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--edge);box-shadow:0 3px 12px #16356b0a}
+figcaption{color:var(--muted);margin-top:9px;font-size:13px}
+.table{border:1px solid var(--edge);border-radius:11px;overflow-x:auto;margin:18px 0}
+table{border-spacing:0;width:100%;text-align:left;font-size:14px;line-height:1.68}
+th,td{vertical-align:top;padding:11px 14px}th{background:var(--soft);font-weight:600}
+td{border-top:1px solid var(--edge)}
+td:first-child{min-width:122px;width:29%}td:nth-child(2){min-width:166px}
+.pager{color:var(--muted);font-size:13px;flex-wrap:wrap;justify-content:space-between;padding-top:10px}
+#result{color:var(--muted);margin:16px 0;font-size:14px}
+#menu{display:none;color:var(--ink);background:var(--paper);border:1px solid var(--edge);padding:7px 10px;border-radius:8px;font:inherit;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:950px){.wrapper{padding:0 19px}.layout{gap:20px;grid-template-columns:210px minmax(0,1fr)}section{padding:22px}}
+@media(max-width:760px){.bar{height:64px;gap:10px}.wrapper{padding:0 12px}.subtitle,kbd{display:none}.brand{font-size:18px;gap:6px}.logo{width:28px;height:28px}.search{flex:1;width:auto;min-width:60px}.layout{display:block}#menu{display:block}nav{display:none}nav.open{display:block;position:fixed;z-index:2;top:64px;bottom:0;max-height:100vh;left:0;background:var(--paper);width:min(88vw,350px);padding:6px 18px 50px;box-shadow:8px 25px 60px #13255346}main{padding-top:18px}section{padding:18px 15px;margin-bottom:12px;scroll-margin-top:80px}h2{font-size:21px}body{font-size:15px}.cover{padding:20px}.cover p{font-size:14px}.chapter{margin:18px 0 10px}}
+@media print{header,nav,#result,.pager{display:none!important}.wrapper,.layout,main{display:block;padding:0;max-width:100%}main section[hidden],.chapter[hidden]{display:block!important}body,.cover,.cover p,.cover small,pre{background:white;color:black}section{border:0;padding:12px 0}h2,h3{break-after:avoid}tr,figure{break-inside:avoid}img{max-height:55vh}}
+</style>
+</head>
+<body id="top">
+<header>
+ <div class="wrapper bar">
+  <a class="brand" href="#top"><span class="logo">@@LOGO@@</span>Convo<span class="subtitle">个人工作台使用手册</span></a>
+  <label class="search">
+   <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+   <input id="query" type="search" placeholder="搜索手册和常见问题" aria-label="搜索手册和常见问题"><kbd>Ctrl K</kbd>
+  </label>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="toc">目录</button>
+ </div>
+</header>
+<div class="wrapper layout">
+ <nav id="toc" aria-label="手册目录">@@TOC@@</nav>
+ <main>
+  <div class="cover">
+   <small>CONVO　/　WINDOWS　@@VERSION@@</small>
+   <h1>聊一次，反复用</h1>
+   <p>Convo — Chat once. Reuse always</p>
+   <div class="jump">
+    <a href="#guide-2">试用每周复盘</a><a href="#guide-3">用对话做工具</a>
+    <a href="#guide-7">快捷键</a><a href="#help-1">常见问题</a><a href="#privacy-4">备份</a>
+   </div>
+  </div>
+  <div id="result" role="status" hidden></div>
+  @@DOCUMENT@@
+  <footer class="pager"><span>Convo contributors · <a href="LICENSE">AGPL-3.0-only</a></span><a href="#top">返回顶部 ↑</a></footer>
+ </main>
+</div>
+<script>
+const query = document.getElementById('query')
+const result = document.getElementById('result')
+const menu = document.getElementById('menu')
+const toc = document.getElementById('toc')
+const sections = [...document.querySelectorAll('main section')].map(section => ({
+ section, link: toc.querySelector('a[href="#' + section.id + '"]'), text: section.textContent.toLowerCase()
+}))
+function highlight(){
+ const active = sections.filter(item => !item.section.hidden && item.section.getBoundingClientRect().top <= 138).pop() || sections.find(item => !item.section.hidden)
+ const changed = active && !active.link.classList.contains('selected')
+ for(const entry of sections) {
+  entry.link.classList.toggle('selected',active===entry)
+  if (active===entry) entry.link.setAttribute('aria-current','location')
+  else entry.link.removeAttribute('aria-current')
+ }
+ if(changed && toc.clientHeight && !toc.classList.contains('open')){
+  const box = active.link.getBoundingClientRect(), bounds = toc.getBoundingClientRect()
+  if(box.top < bounds.top || box.bottom > bounds.bottom) toc.scrollTop += box.top - bounds.top - 68
+ }
+}
+function filter(){
+ const words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+ let count = 0
+ for (const {section,link,text} of sections){
+  section.hidden = link.hidden = !words.every(word=>text.includes(word))
+  if(!section.hidden) count++
+ }
+ for (const title of document.querySelectorAll('[data-group]')){
+  const group = title.dataset.group
+  title.hidden = !sections.some(item=>item.section.id.startsWith(group+'-') && !item.section.hidden)
+ }
+ result.hidden = words.length===0
+ result.textContent = count ? '找到 '+count+' 个相关章节，按 Esc 清除搜索' : '没有找到相关章节。可以换个词试试，例如“备份”“标签”“模型”。'
+ window.scrollTo(0,0)
+ highlight()
+}
+function toggle(open){
+ toc.classList.toggle('open',open)
+ menu.setAttribute('aria-expanded',String(open))
+}
+menu.addEventListener('click',()=>toggle(!toc.classList.contains('open')))
+document.addEventListener('click',event=>{
+ const a = event.target.closest('a[href^="#"]')
+ if(!a) return
+ toggle(false)
+ const target = document.getElementById(a.hash.slice(1))
+ if(query.value && (target?.hidden || a.hash==='#top')){
+  query.value=''
+  filter()
+ }
+})
+document.addEventListener('keydown',event=>{
+ if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase()==='k'){
+  event.preventDefault()
+  query.focus()
+  query.select()
+ }
+ if (event.key==='Escape'){
+  if (toc.classList.contains('open')) toggle(false)
+  else if(query.value) { query.value=''; filter() }
+  else query.blur()
+ }
+})
+query.addEventListener('input',filter)
+window.addEventListener('scroll',highlight,{passive:true})
+highlight()
+</script>
+</body>
+</html>

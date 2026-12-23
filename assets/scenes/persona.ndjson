@@ -1,0 +1,16 @@
+{"id":"heading","parentId":null,"type":"text","props":{"text":"客户画像","variant":"h1","subtitle":"客户管理　/　线索 C-1048"}}
+{"id":"profile","parentId":null,"type":"card","props":{"title":"客户档案"}}
+{"id":"customer","parentId":"profile","type":"avatar","props":{"name":"林晓婷","subtitle":"深圳跨境优选 · 运营总监","badge":"高意向"}}
+{"id":"info","parentId":"profile","type":"kv","props":{"items":[{"k":"行业","v":"跨境电商"},{"k":"决策角色","v":"最终决策人"},{"k":"团队规模","v":"120 人"},{"k":"预估客单","v":"¥ 18,000 / 年"}]}}
+{"id":"fit","parentId":"profile","type":"progress","props":{"label":"方案匹配度","value":82}}
+{"id":"detail","parentId":null,"type":"row","props":{"cols":2}}
+{"id":"touch","parentId":"detail","type":"card","props":{"title":"近期动态"}}
+{"id":"events","parentId":"touch","type":"timeline","props":{"items":[{"title":"查看定价页","time":"今天 09:12","desc":"对比专业版与企业版"},{"title":"下载白皮书","time":"昨天 20:40","desc":"跨境电商数据合规"},{"title":"完成初次访谈","time":"12 月 18 日","desc":"对接现有 ERP 系统"}]}}
+{"id":"next","parentId":"detail","type":"card","props":{"title":"安排跟进"}}
+{"id":"who","parentId":"next","type":"row","props":{"cols":2}}
+{"id":"priority","parentId":"who","type":"field","props":{"label":"优先级","bind":"/priority","inputType":"select","options":["高","中","低"]}}
+{"id":"method","parentId":"who","type":"field","props":{"label":"方式","bind":"/contact","inputType":"select","options":["预约演示","电话沟通","发送报价"]}}
+{"id":"remark","parentId":"next","type":"field","props":{"label":"沟通要点","bind":"/memo","inputType":"textarea","placeholder":"客户希望解决什么问题？"}}
+{"id":"follow","parentId":"next","type":"button","props":{"label":"提交跟进","actionId":"followUp","context":{"priority":"@path:/priority","method":"@path:/contact","memo":"@path:/memo","name":"林晓婷"},"confirm":"确认创建跟进计划？"}}
+{"id":"voice","parentId":null,"type":"quote","props":{"text":"希望本季度完成部署，最好能和现在的 ERP 打通。","author":"林晓婷 · 客户访谈"}}
+{"id":"insight","parentId":null,"type":"text","props":{"text":"这位客户已进入方案对比阶段。建议先演示权限隔离和订单同步，再确认实施时间。","variant":"agent"}}

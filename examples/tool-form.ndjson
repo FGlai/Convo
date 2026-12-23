@@ -1,0 +1,3 @@
+{"id":"project","parentId":null,"type":"field","props":{"label":"项目名称","bind":"/project","value":"Convo","tooltip":"本示例调用本机 Python 工具，无需外部网络。"}}
+{"id":"inspect","parentId":null,"type":"button","props":{"label":"查询项目进度","actionId":"mcp:project_status","context":{"project":"@path:/project"}}}
+{"id":"hint","parentId":null,"type":"text","props":{"text":"点击查询并确认，工具会在下方添加进度卡片。更改名称再次提交可更新这张卡片。","variant":"agent"}}

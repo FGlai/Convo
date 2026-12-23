@@ -1,0 +1,20 @@
+{"id":"heading","parentId":null,"type":"text","props":{"text":"营收概览","variant":"h1","subtitle":"2026 年 · 下半年　 /　 全部区域","actionLabel":"生成简报","actionId":"summary","context":{"region":"@path:/region","memo":"@path:/memo"}}}
+{"id":"metrics","parentId":null,"type":"row","props":{"cols":3}}
+{"id":"sales","parentId":"metrics","type":"metric","props":{"label":"总营收","value":"¥ 1,284,600","delta":"+12.4%","tone":"up","spark":[12,16,14,19,18,23,19,26,29,27,32,37]}}
+{"id":"orders","parentId":"metrics","type":"metric","props":{"label":"成交订单","value":"3,842","delta":"+8.6%","tone":"info","spark":[9,12,16,10,13,20,15,23,21,26,24,30]}}
+{"id":"rate","parentId":"metrics","type":"metric","props":{"label":"转化率","value":"4.82%","delta":"-0.6 pp","tone":"down","spark":[30,25,29,27,18,22,27,17,21,19,13,16]}}
+{"id":"trend","parentId":null,"type":"card","props":{"title":"营收趋势","tag":"近 6 个月"}}
+{"id":"series","parentId":"trend","type":"chart","props":{"unit":"万元","legend":"本期","compare":"同期","data":[{"label":"7 月","value":15.5,"previous":12.6},{"label":"8 月","value":20.3,"previous":16.4},{"label":"9 月","value":17.8,"previous":19.3},{"label":"10 月","value":24.26,"previous":21.5},{"label":"11 月","value":22.4,"previous":20.4},{"label":"12 月","value":28.2,"previous":24.1}]}}
+{"id":"breakdown","parentId":null,"type":"row","props":{"cols":2}}
+{"id":"channels","parentId":"breakdown","type":"card","props":{"title":"渠道贡献"}}
+{"id":"mix","parentId":"channels","type":"table","props":{"columns":["渠道","收入","占比"],"rows":[["直营电商","¥ 560,080","43.6%"],["渠道分销","¥ 393,200","30.6%"],["企业客户","¥ 254,300","19.8%"],["其他","¥ 77,020","6.0%"]]}}
+{"id":"goals","parentId":"breakdown","type":"card","props":{"title":"目标达成"}}
+{"id":"goal","parentId":"goals","type":"progress","props":{"label":"营收目标","value":85.6}}
+{"id":"renew","parentId":"goals","type":"progress","props":{"label":"客户续约","value":92,"tone":"success"}}
+{"id":"new","parentId":"goals","type":"progress","props":{"label":"新客拓展","value":74,"tone":"warn"}}
+{"id":"insight","parentId":null,"type":"text","props":{"text":"12 月营收达到 28.2 万元，为下半年最高。直营电商贡献了 43.6% 的收入，新客拓展还差 26% 达标。","variant":"agent"}}
+{"id":"review","parentId":null,"type":"card","props":{"title":"定制简报","subtitle":"选择关注区域，生成对应的复盘建议。"}}
+{"id":"params","parentId":"review","type":"row","props":{"cols":2}}
+{"id":"region","parentId":"params","type":"field","props":{"label":"区域","bind":"/region","inputType":"select","options":["全部区域","华南区","华东区","华北区"]}}
+{"id":"memo","parentId":"params","type":"field","props":{"label":"补充说明","bind":"/memo","inputType":"input","placeholder":"例如，关注企业续约","tooltip":"此处只修改本地数据，生成简报后才会提交。"}}
+{"id":"analyze","parentId":"review","type":"button","props":{"label":"生成区域简报","actionId":"summary","context":{"region":"@path:/region","memo":"@path:/memo"}}}
