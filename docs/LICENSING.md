@@ -41,7 +41,7 @@ python scripts\build_identity.py
 
 - `Convo-Windows-x64.zip` 内的 `Convo-source.zip` 收录本版项目源码、资源、锁文件、构建脚本、测试和说明文件。源码压缩包也可单独发布。
 - `Convo-dependencies.zip` 收录该 Windows 构建所用 Cargo 依赖图中可下载的原始 crate 归档及其版本、来源和校验和。发布时将它放在程序和项目源码的同一下载位置。常规联网构建会通过 Cargo 获取锁定的依赖。
-- 从[项目仓库](https://gitee.com/wzheart/skyview)获取代码时，请使用与程序一致的版本。运行 `.\Convo.exe --build-info | Out-String` 查看实际版本、构建目标和项目输入指纹。构建步骤参见[验证说明](TESTING.md)。
+- 从[项目仓库](https://github.com/FGlai/Convo)获取代码时，请使用与程序一致的版本。运行 `.\Convo.exe --build-info | Out-String` 查看实际版本、构建目标和项目输入指纹。构建步骤参见[验证说明](TESTING.md)。
 
 ## 第三方许可
 

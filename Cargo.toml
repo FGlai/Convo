@@ -5,7 +5,7 @@ edition = "2024"
 description = "Convo — Chat once. Reuse always. A personal conversation workspace for turning conversations into reusable Windows tools."
 license = "AGPL-3.0-only"
 readme = "README.md"
-repository = "https://gitee.com/wzheart/skyview"
+repository = "https://github.com/FGlai/Convo"
 publish = false
 
 [build-dependencies]

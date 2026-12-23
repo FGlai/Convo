@@ -68,7 +68,7 @@ Convo 是你的个人对话工作台。把一次有价值的对话，整理成�
 
 使用 MinGW-w64 和 GNU Rust 时加 `-Gnu`。完整步骤见[构建与测试](docs/TESTING.md)。发布工具会生成带对应源码、协议、帮助和校验清单的 Windows 压缩包。
 
-[项目架构](docs/ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md) · [报告安全问题](SECURITY.md) · [发布检查表](docs/RELEASE.md) · [代码仓库](https://gitee.com/wzheart/skyview) · [问题反馈](https://gitee.com/wzheart/skyview/issues)
+[项目架构](docs/ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md) · [报告安全问题](SECURITY.md) · [发布检查表](docs/RELEASE.md) · [代码仓库](https://github.com/FGlai/Convo) · [问题反馈](https://github.com/FGlai/Convo/issues)
 
 ## 开源协议与致谢
 
@@ -76,4 +76,4 @@ Copyright © 2026 Convo contributors.
 
 Convo 的原创代码、文档和示例采用 [GNU Affero General Public License 第 3 版](LICENSE)（`AGPL-3.0-only`）。发布包附带 `Convo-source.zip`。分发或通过网络提供修改版时，请先阅读[许可说明](docs/LICENSING.md)。
 
-感谢 [Argus](https://github.com/Ray-lea/Argus) 提供桌面交互与项目资料组织的参考。感谢 Rust、GPUI、gpui-kit、SQLite 和 Lucide 等项目的贡献者。第三方材料与数据来源见[声明清单](notices/README.md)。
+感谢 Rust、GPUI、gpui-kit、SQLite 和 Lucide 等项目的贡献者。第三方材料与数据来源见[声明清单](notices/README.md)。

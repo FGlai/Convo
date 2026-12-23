@@ -68,10 +68,10 @@ python scripts\release.py
 
 Use `-Gnu` for GNU Rust and MinGW-w64. For the full suite, see [testing](docs/TESTING.md) and the [release checklist](docs/RELEASE.md).
 
-[Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Issues](https://gitee.com/wzheart/skyview/issues)
+[Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Issues](https://github.com/FGlai/Convo/issues)
 
 ## License
 
 Copyright © 2026 Convo contributors.
 
-Convo's original code, documentation and examples are licensed under the [GNU Affero General Public License version 3 only](LICENSE) (`AGPL-3.0-only`), without warranty. The Windows package includes `Convo-source.zip`. See the [licensing guide](docs/LICENSING.md) and [third-party notices](notices/README.md). Thanks to [Argus](https://github.com/Ray-lea/Argus) for inspiration on desktop interaction and documentation, and to the Rust, GPUI, gpui-kit, SQLite and Lucide communities.
+Convo's original code, documentation and examples are licensed under the [GNU Affero General Public License version 3 only](LICENSE) (`AGPL-3.0-only`), without warranty. The Windows package includes `Convo-source.zip`. See the [licensing guide](docs/LICENSING.md) and [third-party notices](notices/README.md). Thanks to the Rust, GPUI, gpui-kit, SQLite and Lucide communities.
